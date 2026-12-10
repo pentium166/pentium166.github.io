@@ -1,0 +1,16 @@
+# ==========================================================
+#  STUDENT: EDIT ONLY THE THREE LINES MARKED "CHANGE ME"
+#  Keep the quotation marks. Do not change anything else.
+# ==========================================================
+title: "Cameron Phillips | Cybersecurity Playbook"
+student_name: "Cameron Phillips"
+contact_email: "notcameronphillips@gmail.com"
+
+program: "AAS Cybersecurity & Network Systems"
+college: "Hocking College"
+description: "Cybersecurity Playbook & Professional Portfolio"
+baseurl: ""
+markdown: kramdown
+permalink: pretty
+exclude:
+  - README.md
