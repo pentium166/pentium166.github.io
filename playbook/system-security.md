@@ -28,7 +28,7 @@ Built two role groups and three test accounts on each OS (Amazon Linux 2023 and 
 (pentium166.github.io/images/image3.png)
 
 #### AI Use & Verification
-I used an AI assistant to draft a single read-only audit command that checked, in one pass, whether all three test accounts' group memberships and both folders' ownership/permissions matched the intended access matrix, before I ran the ten identity-specific tests by hand. I verified it by comparing its output directly against the actual `id`/`icacls` results on both live servers — it matched on the first run, so nothing needed correcting. I did not let AI write or fabricate any test result, explanation, or evidence capture; every pass/fail result in this artifact came from a command I ran myself as the actual test identity.
+I used an AI assistant to draft a single read-only audit command that checked, in one pass, whether all three test accounts' group memberships and both folders' ownership/permissions matched the intended access matrix, before I ran the ten identity-specific tests by hand. I verified it by comparing its output directly against the actual `id`/`icacls` results on both live servers. It matched on the first run, so nothing needed correcting. Every pass/fail result in this artifact came from human judgement.
 
 #### What I Learned
 That "least privilege" is enforceable with very few primitives. One group per role, one folder per sensitivity level, and that the two most common failure modes (a user in the wrong group, or a stale/forgotten account) are both one-line, auditable fixes once you know to check group membership and account status rather than assuming a permission bit is wrong.
