@@ -23,9 +23,8 @@ A web service on each platform (nginx on Linux, IIS on Windows) locked down with
 Deployed and tested a simple web page on both the Linux and Windows servers, then restricted access so only my own current IP address could reach HTTP on either box, at both the cloud (AWS security group) and host (firewalld / Windows Firewall) layers. Removed any rule left open to everyone. Proved the host-firewall layer on its own by removing the `http` service from firewalld's running configuration. The exact same external request that previously succeeded then timed out, and restoring it worked again. Attached, formatted, and mounted a dedicated data volume on each server, and confirmed it survives a remount, not just that it mounted once. Wrote a read-only health-check script per platform that reports real service, storage, and port status instead of a fixed PASS/FAIL. When the web service stopped mid-testing, diagnosed it from the service status and system log, ruling out a configuration error since the log showed a clean prior start, then restarted it and re-confirmed the page loaded again.
 
 #### Evidence
-![](images/image1.png)
-![](images/image2.png)
-![](images/image3.png)
+![](image4.png)
+![](image5.png)
 
 #### AI Use & Verification
 Asked an AI assistant to help draft the two read-only health-check scripts from a plain description of what each should check (service status, free disk space, listening ports). Deliberately non destructive tasks. Reviewed every line before running either script, ran them against the real servers, and compared the output to what I already knew was true (which services were running, which volume existed) before trusting the result. Every security test and pass/fail result in this artifact came from commands I ran myself.
