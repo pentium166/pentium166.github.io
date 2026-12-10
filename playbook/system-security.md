@@ -23,9 +23,9 @@ A matched identity-and-access baseline built on paired Linux and Windows Server 
 Built two role groups and three test accounts on each OS (Amazon Linux 2023 and Windows Server 2022), then set folder ownership/ACLs so a Reader can read a "Published" folder but not write to it or see a separate "Working" folder, while an operator (who is also a reader) can create and modify files in Working — and neither role is an administrator. A third account was deliberately disabled and expired to represent an off-boarded user. I then signed in as each test identity in turn (never as the built-in administrator account) and ran ten access tests covering every cell of that matrix on both platforms, capturing the actual identity, hostname, and timestamp with every result. I also deliberately broke one working permission (removed a user from its role group), diagnosed the cause from the resulting error and the folder's ownership, applied the smallest possible fix, and confirmed the same test passed again afterward.
 
 #### Evidence
-(pentium166.github.io/images/image1.png)
-(pentium166.github.io/images/image2.png)
-(pentium166.github.io/images/image3.png)
+(pentium166.github.io/blob/main/images/image1.png)
+(pentium166.github.io/blob/main/images/image2.png)
+(pentium166.github.io/blob/main/images/image3.png)
 
 #### AI Use & Verification
 I used an AI assistant to draft a single read-only audit command that checked, in one pass, whether all three test accounts' group memberships and both folders' ownership/permissions matched the intended access matrix, before I ran the ten identity-specific tests by hand. I verified it by comparing its output directly against the actual `id`/`icacls` results on both live servers. It matched on the first run, so nothing needed correcting. Every pass/fail result in this artifact came from human judgement.
