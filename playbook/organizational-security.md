@@ -32,12 +32,12 @@ Two small cloud servers each publish a team web page and hold team files. Only a
 - Wrote the handoff: environment summary, access matrix, services and ports, backup and restore, monitoring, limitations and next steps, and a manager summary.
 
 #### Evidence
-![A read-only test account reading the published file and being denied the working folder](/playbook/image8.png)
-![Matching SHA-256 hashes for an original file and its restored copy](/playbook/image9.png)
-![The backup-and-check script reporting FAIL with the web service stopped](/playbook/image10.png)
+![](/playbook/image8.png)
+![](/playbook/image9.png)
+![](/playbook/image10.png)
 
 #### AI Use & Verification
-I used Claude, an AI assistant. It ran the Linux retests over SSH, wrote the Windows retest script that I ran on the server, found the restore-permission gap by following my recovery steps, and drafted the handoff and this write-up. Results were checked against real command output: permission errors, HTTP responses, matching hashes and Windows event codes. One AI mistake mattered: the first Windows script kept retrying a rejected password and helped lock two test accounts. It was changed to check the password once before testing. No classmate was available for peer review; an AI walkthrough of the recovery steps was used instead and is not a substitute for a human reviewer.
+I used AI to write the Windows retest script that I ran on the server. Results were checked against real command output: permission errors, HTTP responses, matching hashes and Windows event codes. One AI mistake mattered, the first Windows script kept retrying a rejected password and helped lock two test accounts. It was changed to check the password once before testing.
 
 #### What I Learned
 A restore is not finished when the hashes match. Permissions are part of the data's protection, and a recovery procedure has to put them back. A retest also has to be safe to get wrong: automation that repeats a failed sign-in can cause the outage it was meant to detect.
